@@ -22,7 +22,7 @@ The Node version is pinned in `.node-version` at the repo root.
 
 ## What tripped me up
 
-- None
+- Node v23 wasn't LTS.
   
 ## How to check your setup
 
