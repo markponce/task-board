@@ -1,0 +1,21 @@
+import { describe, expect, it } from "vitest";
+import { slugify } from "./format";
+
+describe("slugify", () => {
+  it("should format Buy Milk! to buy-milk", () => {
+    const slug = slugify("Buy Milk!");
+    expect(slug).toBe("buy-milk");
+  });
+
+  it('should format "!@$%#%^&*()_+_)(*&^%Buy Писать !@#$%$^%$&$#@ Milk!@#!@#@!+_)(*&^%$#@" to buy-milk', () => {
+    const slug = slugify(
+      "!@$%#%^&*()_+_)(*&^%Buy Писать !@#$%$^%$&$#@ Milk!@#!@#@!+_)(*&^%$#@",
+    );
+    expect(slug).toBe("buy-milk");
+  });
+
+  it("empty string should return empty string", () => {
+    const slug = slugify("");
+    expect(slug).toBe("");
+  });
+});
