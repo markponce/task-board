@@ -24,4 +24,10 @@ describe("slugify", () => {
     console.log({ slug });
     expect(slug).toBe("buy-milk");
   });
+
+  it(`"! Buy milk" should return "buy-milk"`, () => {
+    const slug = slugify("! Buy milk");
+    console.log({ slug });
+    expect(slug).toBe("buy-milk");
+  });
 });
