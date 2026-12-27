@@ -1,10 +1,10 @@
 export function slugify(title: string): string {
   const ret = title
-    .toLowerCase()
-    .trim() // Removes spaces at both ends
-    // .replace(/[^a-z0-9\s-]/g, "") // Removes special characters
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+    .toLowerCase() // Convert the text to lowercase.
+    .normalize("NFD") // Separate accented letters into base letters and accent marks.
+    .replace(/[\u0300-\u036f]/g, "") // Remove the accent marks.
+    .replace(/[^a-z0-9]+/g, "-") // Replace each run of non-letters or numbers with a hyphen.
+    .replace(/^-|-$/g, ""); // Remove a hyphen at the beginning or end.
 
   return ret;
 }
