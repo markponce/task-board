@@ -44,7 +44,7 @@ describe("slugify", () => {
     expect(slug).toBe("buy-milk");
   });
 
-  it(`"買い物" should return ""`, () => {
+  it(`symbols and non-Latin letters should return ""`, () => {
     const slug = slugify("買い物");
     expect(slug).toBe("");
   });
