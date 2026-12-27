@@ -7,7 +7,7 @@ describe("slugify", () => {
     expect(slug).toBe("buy-milk");
   });
 
-  it('should format "!@$%#%^&*()_+_)(*&^%Buy Писать !@#$%$^%$&$#@ Milk!@#!@#@!+_)(*&^%$#@" to buy-milk', () => {
+  it("long symbols and non-Latin should return buy-milk", () => {
     const slug = slugify(
       "!@$%#%^&*()_+_)(*&^%Buy Писать !@#$%$^%$&$#@ Milk!@#!@#@!+_)(*&^%$#@",
     );
@@ -44,7 +44,7 @@ describe("slugify", () => {
     expect(slug).toBe("buy-milk");
   });
 
-  it(`symbols and non-Latin letters should return ""`, () => {
+  it(`"買い物" should return ""`, () => {
     const slug = slugify("買い物");
     expect(slug).toBe("");
   });
