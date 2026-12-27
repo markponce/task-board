@@ -62,7 +62,10 @@ describe("slugify", () => {
 
 describe("formatDueDate", () => {
   it(`same date should return "Today"`, () => {
-    const dueDateWords = formatDueDate(new Date(), new Date());
+    const dueDateWords = formatDueDate(
+      new Date(2026, 12, 28),
+      new Date(2026, 12, 28),
+    );
     expect(dueDateWords).toBe("Today");
   });
 });
