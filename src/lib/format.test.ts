@@ -38,4 +38,19 @@ describe("slugify", () => {
     const slug = slugify("Crème Brûlée");
     expect(slug).toBe("creme-brulee");
   });
+
+  it(`"  Buy   milk  " should return "buy-milk"`, () => {
+    const slug = slugify("  Buy   milk  ");
+    expect(slug).toBe("buy-milk");
+  });
+
+  it(`"買い物" should return ""`, () => {
+    const slug = slugify("買い物");
+    expect(slug).toBe("");
+  });
+
+  it(`"Mark's list" should return "marks-list"`, () => {
+    const slug = slugify("Mark's list");
+    expect(slug).toBe("marks-list");
+  });
 });
