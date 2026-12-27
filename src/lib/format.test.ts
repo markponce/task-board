@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { slugify } from "./format";
+import { slugify, formatDueDate } from "./format";
 
 describe("slugify", () => {
   it("should format Buy Milk! to buy-milk", () => {
@@ -57,5 +57,12 @@ describe("slugify", () => {
   it(`"Mark’s list" should return "marks-list"`, () => {
     const slug = slugify("Mark’s list");
     expect(slug).toBe("marks-list");
+  });
+});
+
+describe("formatDueDate", () => {
+  it(`same date should return "Today"`, () => {
+    const dueDateWords = formatDueDate(new Date(), new Date());
+    expect(dueDateWords).toBe("Today");
   });
 });

@@ -9,3 +9,7 @@ export function slugify(title: string): string {
 
   return ret;
 }
+
+export function formatDueDate(date: Date, now: Date): string {
+  return "";
+}
