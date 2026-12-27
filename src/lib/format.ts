@@ -10,6 +10,23 @@ export function slugify(title: string): string {
   return ret;
 }
 
-export function formatDueDate(date: Date, now: Date): string {
+export function formatDueDate(dueDate: Date, nowDate: Date): string {
+  const dueDay = Date.UTC(
+    dueDate.getFullYear(),
+    dueDate.getMonth(),
+    dueDate.getDate(),
+  );
+  const today = Date.UTC(
+    nowDate.getFullYear(),
+    nowDate.getMonth(),
+    nowDate.getDate(),
+  );
+
+  const days = (dueDay - today) / 86_400_000;
+
+  if (days == 0) {
+    return "Today";
+  }
+
   return "";
 }
