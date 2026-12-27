@@ -1,8 +1,10 @@
 export function slugify(title: string): string {
-  return title
+  const ret = title
     .toLowerCase()
     .trim() // Removes spaces at both ends
-    .replace(/[^a-z0-9\s-]/g, "") // Removes special characters
-    .trim()
-    .replace(/\s+/g, "-");
+    // .replace(/[^a-z0-9\s-]/g, "") // Removes special characters
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+  return ret;
 }
