@@ -33,4 +33,9 @@ describe("slugify", () => {
     const slug = slugify("Buy@ -- -milk");
     expect(slug).toBe("buy-milk");
   });
+
+  it(`"Crème Brûlée" should return "buy-milk"`, () => {
+    const slug = slugify("Crème Brûlée");
+    expect(slug).toBe("creme-brulee");
+  });
 });
