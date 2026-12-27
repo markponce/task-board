@@ -53,4 +53,9 @@ describe("slugify", () => {
     const slug = slugify("Mark's list");
     expect(slug).toBe("marks-list");
   });
+
+  it(`"Mark’s list" should return "marks-list"`, () => {
+    const slug = slugify("Mark’s list");
+    expect(slug).toBe("marks-list");
+  });
 });
