@@ -63,40 +63,40 @@ describe("slugify", () => {
 describe("formatDueDate", () => {
   it(`same date should return "Today"`, () => {
     const dueDateWords = formatDueDate(
-      new Date(2026, 12, 28),
-      new Date(2026, 12, 28),
+      new Date(2026, 11, 28),
+      new Date(2026, 11, 28),
     );
     expect(dueDateWords).toBe("Today");
   });
 
   it(`returns "Tomorrow"`, () => {
     const dueDateWords = formatDueDate(
-      new Date(2026, 12, 29),
-      new Date(2026, 12, 28),
+      new Date(2026, 11, 29),
+      new Date(2026, 11, 28),
     );
     expect(dueDateWords).toBe("Tomorrow");
   });
 
   it(`returns "In 3 days"`, () => {
     const dueDateWords = formatDueDate(
-      new Date(2026, 12, 31),
-      new Date(2026, 12, 28),
+      new Date(2026, 11, 31),
+      new Date(2026, 11, 28),
     );
     expect(dueDateWords).toBe("In 3 days");
   });
 
   it(`returns "1 day overdue"`, () => {
     const dueDateWords = formatDueDate(
-      new Date(2026, 12, 28),
-      new Date(2026, 12, 29),
+      new Date(2026, 11, 28),
+      new Date(2026, 11, 29),
     );
     expect(dueDateWords).toBe("1 day overdue");
   });
 
   it(`returns "2 days overdue"`, () => {
     const dueDateWords = formatDueDate(
-      new Date(2026, 12, 28),
-      new Date(2026, 12, 30),
+      new Date(2026, 11, 28),
+      new Date(2026, 11, 30),
     );
     expect(dueDateWords).toBe("2 days overdue");
   });
