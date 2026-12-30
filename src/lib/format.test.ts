@@ -71,8 +71,8 @@ describe("formatDueDate", () => {
 
   it(`returns "Tomorrow"`, () => {
     const dueDateWords = formatDueDate(
+      new Date(2026, 12, 29),
       new Date(2026, 12, 28),
-      new Date(2026, 13, 28),
     );
     expect(dueDateWords).toBe("Tomorrow");
   });
