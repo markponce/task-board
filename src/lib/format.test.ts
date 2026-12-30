@@ -77,7 +77,14 @@ describe("formatDueDate", () => {
     expect(dueDateWords).toBe("Tomorrow");
   });
 
-  it.todo('returns "In 3 days"');
+  it(`returns "In 3 days"`, () => {
+    const dueDateWords = formatDueDate(
+      new Date(2026, 12, 31),
+      new Date(2026, 12, 28),
+    );
+    expect(dueDateWords).toBe("In 3 days");
+  });
+
   it.todo('returns "1 day overdue"');
   it.todo('returns "2 days overdue"');
 });
