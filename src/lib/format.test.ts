@@ -93,5 +93,11 @@ describe("formatDueDate", () => {
     expect(dueDateWords).toBe("1 day overdue");
   });
 
-  it.todo('returns "2 days overdue"');
+  it(`returns "2 days overdue"`, () => {
+    const dueDateWords = formatDueDate(
+      new Date(2026, 12, 28),
+      new Date(2026, 12, 30),
+    );
+    expect(dueDateWords).toBe("2 days overdue");
+  });
 });
