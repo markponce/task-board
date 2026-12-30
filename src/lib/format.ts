@@ -35,10 +35,6 @@ export function formatDueDate(dueDate: Date, nowDate: Date): string {
     }
   } else {
     const absDays = Math.abs(days);
-    if (absDays === 1) {
-      return `${absDays} day overdue`;
-    }
+    return `${absDays} ${absDays === 1 ? "day" : "days"} overdue`;
   }
-
-  return "";
 }
