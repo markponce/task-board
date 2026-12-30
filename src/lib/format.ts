@@ -24,7 +24,7 @@ export function formatDueDate(dueDate: Date, nowDate: Date): string {
 
   const days = (dueDay - today) / 86_400_000;
 
-  if (days == 0) {
+  if (days === 0) {
     return "Today";
   }
 
