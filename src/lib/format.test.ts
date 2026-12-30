@@ -69,10 +69,26 @@ describe("formatDueDate", () => {
     expect(dueDateWords).toBe("Today");
   });
 
+  it(`returns "Today" when the times differ on the same day`, () => {
+    const dueDateWords = formatDueDate(
+      new Date(2026, 11, 28, 16),
+      new Date(2026, 11, 28, 9),
+    );
+    expect(dueDateWords).toBe("Today");
+  });
+
   it(`returns "Tomorrow"`, () => {
     const dueDateWords = formatDueDate(
       new Date(2026, 11, 29),
       new Date(2026, 11, 28),
+    );
+    expect(dueDateWords).toBe("Tomorrow");
+  });
+
+  it(`returns "Tomorrow" when the due time is just after midnight`, () => {
+    const dueDateWords = formatDueDate(
+      new Date(2026, 11, 29, 0, 30),
+      new Date(2026, 11, 28, 23, 30),
     );
     expect(dueDateWords).toBe("Tomorrow");
   });
