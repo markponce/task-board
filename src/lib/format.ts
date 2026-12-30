@@ -33,6 +33,11 @@ export function formatDueDate(dueDate: Date, nowDate: Date): string {
       default:
         return `In ${days} days`;
     }
+  } else {
+    const absDays = Math.abs(days);
+    if (absDays === 1) {
+      return `${absDays} day overdue`;
+    }
   }
 
   return "";
