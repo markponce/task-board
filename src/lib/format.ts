@@ -28,5 +28,9 @@ export function formatDueDate(dueDate: Date, nowDate: Date): string {
     return "Today";
   }
 
+  if (days === 1) {
+    return "Tomorrow";
+  }
+
   return "";
 }
