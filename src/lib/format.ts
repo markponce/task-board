@@ -24,12 +24,15 @@ export function formatDueDate(dueDate: Date, nowDate: Date): string {
 
   const days = (dueDay - today) / 86_400_000;
 
-  if (days === 0) {
-    return "Today";
-  }
-
-  if (days === 1) {
-    return "Tomorrow";
+  if (days >= 0) {
+    switch (days) {
+      case 0:
+        return "Today";
+      case 1:
+        return "Tomorrow";
+      default:
+        return `In ${days} days`;
+    }
   }
 
   return "";
